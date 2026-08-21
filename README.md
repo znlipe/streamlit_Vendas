@@ -55,7 +55,7 @@ Contém funções e estruturas auxiliares utilizadas pelo projeto, como formata�
 # Como executar
 
 ## Clone o repositório:
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/znlipe/streamlit_Vendas
 
 ## Acesse a pasta do projeto:
 cd StreamlitVendas
@@ -95,7 +95,8 @@ Este projeto foi desenvolvido como parte dos meus estudos em Análise de Dados c
 - Análises temporais
 - Desenvolvimento de dashboards interativos com Streamlit
 - Visualização de dados com Plotly
-- Organização e modularização de projetos Python
-- Status
+- Organização e modularização de projetos Python 
 
+
+# Status:
 🚧 Projeto em desenvolvimento.
