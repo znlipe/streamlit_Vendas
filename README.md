@@ -1,3 +1,9 @@
+## Dashboard Online
+
+O dashboard está publicado no Streamlit Community Cloud:
+
+https://zanluca-vendas.streamlit.app/
+
 # StreamlitVendas
 
 Dashboard interativo de análise de vendas desenvolvido com Python, Pandas, Plotly e Streamlit.
