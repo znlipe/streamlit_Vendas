@@ -9,7 +9,7 @@ from graphs import (
     grafico_fat_vendedores,
     grafico_ven_vendedores
 )
-from utils import format_number
+from utils import format_number, estados
 
 st.set_page_config(page_title="Dashboard Vendas", page_icon=":credit_card:", layout="wide")
 st.title("Dashboard de Vendas :shopping_cart:", text_alignment="center")
@@ -18,9 +18,20 @@ st.sidebar.title("Filtros")
 
 df_filtrado = df.copy()
 
+# Filtros
+def limpar_filtros():
+    st.session_state.filtro_ano = []
+    st.session_state.filtro_vendedor = []
+    st.session_state.filtro_pagamento = []
+    st.session_state.filtro_categoria = []
+    st.session_state.filtro_produto = []
+    st.session_state.filtro_estado = []
+
 filtro_ano = st.sidebar.multiselect(
     "Filtro de Ano",
-    sorted(df_filtrado['Data da Compra'].dt.year.unique())
+    sorted(df_filtrado['Data da Compra'].dt.year.unique()),
+    placeholder='Selecione o ano',
+    key='filtro_ano'
 )
 
 if filtro_ano:
@@ -28,6 +39,74 @@ if filtro_ano:
         df_filtrado['Data da Compra'].dt.year.isin(filtro_ano)
     ]
 
+filtro_vendedor = st.sidebar.multiselect(
+    "Filtro de Vendedor",
+    sorted(df_filtrado['Vendedor'].unique()),
+    placeholder='Selecione o vendedor',
+    key='filtro_vendedor'
+)
+
+if filtro_vendedor:
+    df_filtrado = df_filtrado[
+        df_filtrado['Vendedor'].isin(filtro_vendedor)
+    ]
+
+filtro_pagamento = st.sidebar.multiselect(
+    "Filtro de Tipo de Pagamento",
+    sorted(df_filtrado['Tipo de pagamento'].unique()),
+    placeholder='Filtre o tipo de pagamento desejado',
+    format_func=lambda x: x.replace('_',' ').title(),
+    key='filtro_pagamento'
+)
+
+if filtro_pagamento:
+    df_filtrado = df_filtrado[
+        df_filtrado['Tipo de pagamento'].isin(filtro_pagamento)
+    ]
+
+filtro_categoria = st.sidebar.multiselect(
+    "Filtre a Categoria Desejada",
+    sorted(df_filtrado['Categoria do Produto'].unique()),
+    placeholder='Selecione uma categoria',
+    format_func=str.title,
+    key='filtro_categoria'
+)
+
+if filtro_categoria:
+    df_filtrado = df_filtrado[
+        df_filtrado['Categoria do Produto'].isin(filtro_categoria)
+    ]
+
+    filtro_produto  = st.sidebar.multiselect(
+    "Filtro de Categoria de Produto",
+    sorted(df_filtrado['Produto'].unique()),
+    placeholder='Selecione um Produto',
+    key='filtro_produto'
+    )
+
+    if filtro_produto:
+        df_filtrado = df_filtrado[
+            df_filtrado['Produto'].isin(filtro_produto)
+        ]
+
+filtro_estado = st.sidebar.multiselect(
+    "Filtro de Estado",
+    sorted(df_filtrado['Local da compra'].unique()),
+    placeholder='Selecione o estado',
+    format_func=lambda x: estados[x],
+    key='filtro_estado'
+)
+
+if filtro_estado:
+    df_filtrado = df_filtrado[
+        df_filtrado['Local da compra'].isin(filtro_estado)
+    ]
+
+limpar_filtro = st.sidebar.button(
+    "Limpar filtros",
+    on_click=limpar_filtros
+)
+# Abas da pagina
 tab1, tab2, tab3 = st.tabs(['Dataset', 'Receita', 'Vendedores'])
 
 # Aba 1, dataset
